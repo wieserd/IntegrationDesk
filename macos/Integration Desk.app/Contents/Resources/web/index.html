@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Integration Desk — Offline SAP &amp; API Companion</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="shell">
+    <header class="global-nav">
+      <div class="brand">
+        <span class="brand-badge">⚡</span>
+        <div>
+          <h1>Integration Desk</h1>
+          <p class="subtitle">Offline SAP CX &amp; API Companion</p>
+        </div>
+      </div>
+
+      <nav class="tab-bar" aria-label="Main sections">
+        <button class="tab-btn active" data-tab="home">Home</button>
+        <button class="tab-btn" data-tab="reference">Reference</button>
+        <button class="tab-btn" data-tab="cookbook">Cookbook</button>
+        <button class="tab-btn" data-tab="api">API Explorer</button>
+        <button class="tab-btn" data-tab="payload">Payload Lab</button>
+        <button class="tab-btn" data-tab="troubleshoot">Troubleshoot</button>
+        <button class="tab-btn" data-tab="notes">Notes &amp; Checklists</button>
+        <button class="tab-btn" data-tab="help">Help</button>
+        <button class="tab-btn" data-tab="settings">Settings</button>
+      </nav>
+
+      <div class="topbar-actions">
+        <button id="btn-open-search" class="btn btn-ghost" title="Global Search (⌘K / Ctrl+K)">
+          Search <kbd>⌘K</kbd>
+        </button>
+        <span class="status-pill offline">Offline Ready</span>
+      </div>
+    </header>
+
+    <!-- TAB 1: HOME DASHBOARD -->
+    <section class="tab-view active" id="view-home">
+      <div class="page-scroll">
+        <div class="page-inner">
+          <div class="hero-search">
+            <h2>Find integration answers in seconds — offline.</h2>
+            <p class="muted">SAP CX, Emarsys, Cloud Integration, HTTP/OAuth, Groovy/JS recipes, and local payload tools.</p>
+            <input id="home-search-input" type="search" class="big-search" placeholder="Search SAP, Emarsys, APIs, code, errors…" aria-label="Search library" />
+          </div>
+
+          <div class="section">
+            <h3 class="section-label">Quick Access</h3>
+            <div class="tile-grid">
+              <button class="tile-card" data-jump-tab="reference" data-jump-id="emarsys-auth-oidc">
+                <span class="tile-title">Emarsys OAuth / JWT</span>
+                <span class="tile-meta">SAP CX &amp; Emarsys</span>
+              </button>
+              <button class="tile-card" data-jump-tab="reference" data-jump-id="sap-ci-iflow-basics">
+                <span class="tile-title">Cloud Integration iFlows</span>
+                <span class="tile-meta">Integration Suite</span>
+              </button>
+              <button class="tile-card" data-jump-tab="reference" data-jump-id="fund-http-status">
+                <span class="tile-title">HTTP Status Codes</span>
+                <span class="tile-meta">Fundamentals</span>
+              </button>
+              <button class="tile-card" data-jump-tab="cookbook" data-jump-id="rec-groovy-body">
+                <span class="tile-title">Groovy Message Body</span>
+                <span class="tile-meta">Code Cookbook</span>
+              </button>
+              <button class="tile-card" data-jump-tab="payload">
+                <span class="tile-title">JSON / XML Payload Lab</span>
+                <span class="tile-meta">Local Formatter &amp; Diff</span>
+              </button>
+              <button class="tile-card" data-jump-tab="troubleshoot">
+                <span class="tile-title">Error Diagnostics</span>
+                <span class="tile-meta">401 • 403 • 429 • 5xx</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="two-col">
+            <div class="cheat-card">
+              <h3>Favorites</h3>
+              <div class="card-list" id="home-favorites"></div>
+            </div>
+            <div class="cheat-card">
+              <h3>Recently Viewed</h3>
+              <div class="card-list" id="home-recent"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: REFERENCE -->
+    <section class="tab-view" id="view-reference">
+      <div class="manual-layout">
+        <aside class="sidebar">
+          <div class="search-wrap">
+            <input id="ref-filter" type="search" placeholder="Filter references..." aria-label="Filter references" />
+          </div>
+          <nav class="lesson-list" id="ref-list"></nav>
+        </aside>
+        <article class="manual-content" id="ref-content"></article>
+      </div>
+    </section>
+
+    <!-- TAB 3: CODE COOKBOOK -->
+    <section class="tab-view" id="view-cookbook">
+      <div class="manual-layout">
+        <aside class="sidebar">
+          <div class="search-wrap">
+            <input id="cookbook-filter" type="search" placeholder="Filter recipes..." aria-label="Filter recipes" />
+          </div>
+          <nav class="lesson-list" id="cookbook-list"></nav>
+        </aside>
+        <article class="manual-content" id="cookbook-content"></article>
+      </div>
+    </section>
+
+    <!-- TAB 4: PAYLOAD LAB -->
+    <section class="tab-view" id="view-payload">
+      <div class="app payload-app">
+        <aside class="sidebar payload-sidebar">
+          <div class="sidebar-header">
+            <h2 class="sidebar-title">Payload Tools</h2>
+            <p class="muted small-text">100% local. Never upload customer credentials or production PII.</p>
+          </div>
+          <div class="tool-buttons">
+            <button id="btn-json-pretty" class="btn">Pretty Print JSON</button>
+            <button id="btn-json-minify" class="btn">Minify JSON</button>
+            <button id="btn-json-sort" class="btn">Sort JSON Keys</button>
+            <button id="btn-json-nulls" class="btn">Find Null / Empty Fields</button>
+            <button id="btn-json-diff" class="btn btn-primary">Diff A vs B</button>
+            <button id="btn-xml-validate" class="btn">Validate XML</button>
+            <button id="btn-payload-clear" class="btn btn-ghost">Clear Inputs</button>
+          </div>
+          <div class="sidebar-header" style="border-top:1px solid var(--border);border-bottom:none;">
+            <label for="xpath-input" class="muted small-text" style="display:block;margin-bottom:6px;">XML XPath Tester (runs on A)</label>
+            <input id="xpath-input" type="text" class="text-input" placeholder="//*[local-name()='Id']/text()" />
+            <button id="btn-xpath-run" class="btn btn-small" style="width:100%;margin-top:8px;justify-content:center;">Run XPath</button>
+          </div>
+          <div class="payload-status" id="payload-status">Ready</div>
+        </aside>
+
+        <main class="workspace">
+          <div class="split-pane payload-split">
+            <section class="panel spec-panel">
+              <div class="editor-toolbar">
+                <span class="file-tab">Payload A (Source / Input)</span>
+                <button id="btn-copy-a" class="btn btn-small btn-ghost">Copy</button>
+              </div>
+              <textarea id="payload-a" class="fallback-textarea" spellcheck="false" placeholder='Paste JSON or XML here...'></textarea>
+            </section>
+            <section class="panel editor-panel">
+              <div class="editor-toolbar">
+                <span class="file-tab">Payload B (Target / Compare)</span>
+                <button id="btn-copy-b" class="btn btn-small btn-ghost">Copy</button>
+              </div>
+              <textarea id="payload-b" class="fallback-textarea" spellcheck="false" placeholder='Optional: paste second JSON to compare...'></textarea>
+            </section>
+          </div>
+          <div class="output-panel">
+            <div class="output-header">
+              <span class="output-title">Lab Output</span>
+              <span class="output-badge" id="payload-badge">Ready</span>
+            </div>
+            <div class="output-body" id="payload-output">
+              <p class="muted">Paste JSON or XML in Payload A and choose a tool on the left.</p>
+            </div>
+          </div>
+        </main>
+      </div>
+    </section>
+
+    <!-- TAB 5: TROUBLESHOOT -->
+    <section class="tab-view" id="view-troubleshoot">
+      <div class="page-scroll">
+        <div class="page-inner">
+          <h2>Troubleshooting Center</h2>
+          <p class="muted page-lead">Paste a sanitized error message, HTTP status code, or keyword to find local diagnostic steps.</p>
+          <input id="ts-input" type="search" class="big-search" placeholder="e.g. 401 expired jwt, 429 rate limit, invalid json..." aria-label="Search errors" />
+          <div id="ts-results" class="quiz-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 6: NOTES & CHECKLISTS -->
+    <section class="tab-view" id="view-notes">
+      <div class="page-scroll">
+        <div class="page-inner">
+          <div class="two-col">
+            <div class="cheat-card">
+              <div class="card-header-row">
+                <h3>Personal Notes (Local)</h3>
+                <button id="btn-export-notes" class="btn btn-small btn-ghost">Export .md</button>
+              </div>
+              <div class="settings-body">
+                <input id="note-title" type="text" class="text-input" placeholder="Note title (e.g. Emarsys scope lesson)" />
+                <textarea id="note-body" class="note-textarea" placeholder="Sanitized technical note..."></textarea>
+                <button id="btn-save-note" class="btn btn-primary">Save Note</button>
+                <div id="notes-list" class="notes-list"></div>
+              </div>
+            </div>
+
+            <div class="cheat-card">
+              <div class="card-header-row">
+                <h3>Integration Design Checklist</h3>
+                <button id="btn-reset-checklist" class="btn btn-small btn-ghost">Reset</button>
+              </div>
+              <div class="settings-body">
+                <ul id="checklist-items" class="checklist-ul"></ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB: API EXPLORER (OpenAPI 3.x JSON) -->
+    <section class="tab-view" id="view-api">
+      <div class="page-scroll">
+        <div class="page-inner">
+          <h2>OpenAPI 3.x Explorer (Offline)</h2>
+          <p class="muted page-lead">Import a local OpenAPI JSON file or paste JSON below to browse endpoints offline. No data leaves your device.</p>
+          <div class="cheat-card" style="margin-bottom:16px;">
+            <div class="settings-body">
+              <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+                <input id="openapi-file" type="file" accept=".json,application/json" />
+                <button id="btn-openapi-parse" class="btn btn-primary">Parse OpenAPI JSON</button>
+                <input id="openapi-filter" type="search" class="text-input" style="flex:1;min-width:200px;" placeholder="Filter endpoints by path, method, or tag..." />
+              </div>
+              <textarea id="openapi-paste" class="note-textarea" placeholder='Paste OpenAPI 3.x JSON here (optional)...'></textarea>
+            </div>
+          </div>
+          <div id="openapi-summary" class="muted" style="margin-bottom:10px;"></div>
+          <div id="openapi-list" class="quiz-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB: HELP -->
+    <section class="tab-view" id="view-help">
+      <div class="page-scroll">
+        <div class="page-inner">
+          <h2>How to Use Integration Desk</h2>
+          <p class="muted page-lead">Integration Desk is <strong>both</strong> a built-in offline reference guide and a local workspace for your own specs, payloads, and notes.</p>
+
+          <div class="quiz-list">
+            <div class="quiz-card">
+              <div class="quiz-q">1. Built-in Knowledge Base (no import needed)</div>
+              <p class="muted"><strong>Reference</strong> (SAP CX/Emarsys, CPI/iFlows, HTTP/OAuth, Patterns), <strong>Cookbook</strong> (16 copy-ready Groovy, JS, Python, SQL, XPath &amp; XSLT recipes), and <strong>Troubleshoot</strong> (401, 403, 409, 429, 5xx, TLS, JSON) work out of the box offline.</p>
+            </div>
+            <div class="quiz-card">
+              <div class="quiz-q">2. Local Workspace (paste or import your own stuff)</div>
+              <p class="muted"><strong>API Explorer:</strong> Import or paste any OpenAPI 3.x <code>.json</code> spec to browse/filter endpoints offline.<br/>
+              <strong>Payload Lab:</strong> Paste sanitized JSON or XML to format, minify, sort keys, find null/empty fields, diff A vs B, validate XML, or run XPath 1.0.<br/>
+              <strong>Notes &amp; Checklists:</strong> Save personal lessons locally and export them as Markdown (<code>.md</code>).</p>
+            </div>
+            <div class="quiz-card">
+              <div class="quiz-q">3. Fast Search Shortcut</div>
+              <p class="muted">Press <code>⌘K</code> (macOS) or <code>Ctrl+K</code> anywhere to search everything at once. You can combine filters like <code>tag:oauth product:emarsys</code> or <code>language:groovy type:recipe</code>.</p>
+            </div>
+            <div class="quiz-card">
+              <div class="quiz-q">4. Privacy &amp; Offline Guarantee</div>
+              <p class="muted">Everything runs 100% locally in this app with zero network calls. Still, never paste production credentials, tokens, or real customer PII into notes or example payloads.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 7: SETTINGS -->
+    <section class="tab-view" id="view-settings">
+      <div class="page-scroll">
+        <div class="page-inner">
+          <h2>Settings &amp; Privacy</h2>
+          <p class="muted page-lead">Integration Desk runs 100% locally with zero network calls and no telemetry.</p>
+          <div class="cheat-card settings-card">
+            <h3>Local Storage</h3>
+            <div class="settings-body">
+              <p class="muted">Favorites, recently viewed items, personal notes, and checklist progress are stored in your browser/app localStorage on this device.</p>
+              <button id="btn-clear-all-data" class="btn btn-ghost">Clear Saved Local Data</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- GLOBAL SEARCH MODAL (⌘K / Ctrl+K) -->
+  <div id="search-modal" class="modal hidden" role="dialog" aria-modal="true" aria-label="Global Search">
+    <div class="modal-backdrop" id="search-backdrop"></div>
+    <div class="modal-box">
+      <div class="modal-search-row">
+        <input id="global-search-input" type="search" placeholder="Search... (try tag:oauth product:emarsys language:groovy type:recipe)" autocomplete="off" />
+        <button id="btn-close-search" class="btn btn-small btn-ghost">Esc</button>
+      </div>
+      <div style="padding:6px 14px;border-bottom:1px solid var(--border);font-size:11px;" class="muted">
+        Filters: <code>tag:</code> &nbsp;<code>product:</code> &nbsp;<code>language:</code> &nbsp;<code>type:</code> &nbsp;<code>source:</code>
+      </div>
+      <div class="modal-results" id="global-search-results"></div>
+    </div>
+  </div>
+
+  <script src="data/integration-data.js"></script>
+  <script src="js/integration-app.js"></script>
+</body>
+</html>
