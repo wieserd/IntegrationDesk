@@ -8,6 +8,7 @@
 - **Payload Lab** — 100% local JSON pretty-print, minify, sort keys, null/empty field finder, structural diff (A vs B), XML validation, and **XML XPath Tester**.
 - **Troubleshooting Center** — Diagnostic guides for HTTP `401`, `403`, `409`, `429`, `5xx`, `TLS`, and JSON/mapping errors.
 - **Notes & Checklists** — LocalStorage-backed personal notes (with `.md` export) and an interactive Integration Design Checklist.
-- **Help Tab** — Built-in quick-start guide inside the app.
+- **Interview Drill** — 30 SAP CX / Emarsys / CDP / CDC / CPI / Support questions with category filters, click-to-reveal model answers, and a mastered progress counter.
+- **Help Tab** — Built-in quick-start guide plus official SAP Learning, `@sapdevs`, `@sapengagementcloud`, and targeted YouTube search links.
 
 [← Back to Overview](../readme.md)

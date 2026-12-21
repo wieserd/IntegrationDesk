@@ -25,6 +25,7 @@
         <button class="tab-btn" data-tab="payload">Payload Lab</button>
         <button class="tab-btn" data-tab="troubleshoot">Troubleshoot</button>
         <button class="tab-btn" data-tab="notes">Notes &amp; Checklists</button>
+        <button class="tab-btn" data-tab="interview">Interview Drill</button>
         <button class="tab-btn" data-tab="help">Help</button>
         <button class="tab-btn" data-tab="settings">Settings</button>
       </nav>
@@ -238,6 +239,30 @@
       </div>
     </section>
 
+    <!-- TAB: INTERVIEW DRILL -->
+    <section class="tab-view" id="view-interview">
+      <div class="page-scroll">
+        <div class="page-inner">
+          <div class="quiz-header">
+            <div>
+              <h2>Interview Drill (30 Questions)</h2>
+              <p class="muted page-lead">Click any question to reveal a practical model answer and mark it mastered.</p>
+            </div>
+            <div class="quiz-score" id="iq-score">Mastered: 0 / 30</div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;" id="iq-filters">
+            <button class="btn btn-primary btn-small" data-iq-cat="All">All</button>
+            <button class="btn btn-ghost btn-small" data-iq-cat="Emarsys">Emarsys</button>
+            <button class="btn btn-ghost btn-small" data-iq-cat="CDP">CDP</button>
+            <button class="btn btn-ghost btn-small" data-iq-cat="CDC">CDC</button>
+            <button class="btn btn-ghost btn-small" data-iq-cat="CPI">CPI</button>
+            <button class="btn btn-ghost btn-small" data-iq-cat="Support">Support</button>
+          </div>
+          <div id="iq-list" class="quiz-list"></div>
+        </div>
+      </div>
+    </section>
+
     <!-- TAB: HELP -->
     <section class="tab-view" id="view-help">
       <div class="page-scroll">
@@ -263,6 +288,20 @@
             <div class="quiz-card">
               <div class="quiz-q">4. Privacy &amp; Offline Guarantee</div>
               <p class="muted">Everything runs 100% locally in this app with zero network calls. Still, never paste production credentials, tokens, or real customer PII into notes or example payloads.</p>
+            </div>
+            <div class="quiz-card">
+              <div class="quiz-q">5. Official SAP Video &amp; Training Links (online)</div>
+              <p class="muted" style="line-height:1.8;">
+                • <a href="https://learning.sap.com/" target="_blank" rel="noopener" style="color:var(--accent);">SAP Learning</a> — free structured courses &amp; videos<br/>
+                • <a href="https://training.sap.com/certification/" target="_blank" rel="noopener" style="color:var(--accent);">SAP Training &amp; Certification</a><br/>
+                • <a href="https://www.youtube.com/@sapdevs" target="_blank" rel="noopener" style="color:var(--accent);">SAP Developers (YouTube)</a> — CPI, iFlows, Groovy &amp; APIs<br/>
+                • <a href="https://www.youtube.com/@sapengagementcloud" target="_blank" rel="noopener" style="color:var(--accent);">SAP Engagement Cloud (YouTube)</a> — automation &amp; product demos<br/>
+                • <a href="https://community.sap.com/" target="_blank" rel="noopener" style="color:var(--accent);">SAP Community</a> — tutorials &amp; Q&amp;A<br/>
+                • <a href="https://www.youtube.com/results?search_query=SAP+Integration+Suite+CPI+iFlow+tutorial" target="_blank" rel="noopener" style="color:var(--accent);">YouTube Search: SAP CPI iFlow tutorial</a><br/>
+                • <a href="https://www.youtube.com/results?search_query=SAP+Emarsys+Automation+Center+Interactions+tutorial" target="_blank" rel="noopener" style="color:var(--accent);">YouTube Search: Emarsys Automation &amp; Interactions</a><br/>
+                • <a href="https://www.youtube.com/results?search_query=SAP+Customer+Data+Platform+CDP+identity+resolution" target="_blank" rel="noopener" style="color:var(--accent);">YouTube Search: SAP CDP identity resolution</a><br/>
+                • <a href="https://www.youtube.com/results?search_query=SAP+Customer+Data+Cloud+CDC+Gigya+tutorial" target="_blank" rel="noopener" style="color:var(--accent);">YouTube Search: SAP CDC (Gigya) tutorial</a>
+              </p>
             </div>
           </div>
         </div>

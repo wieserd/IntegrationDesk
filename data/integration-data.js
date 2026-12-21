@@ -283,6 +283,160 @@ window.ID_DATA = {
           body: "Design writes as upserts keyed by a stable business ID or idempotency key so a retried request produces the same final state."
         }
       ]
+    },
+    {
+      id: "emarsys-abandoned-cart",
+      category: "SAP CX & Emarsys",
+      product: "SAP Emarsys",
+      title: "Abandoned Cart & Edge Cases (Implementation Guide)",
+      content_type: "reference",
+      version_scope: "Emarsys / Engagement Cloud",
+      source_type: "verified",
+      source_title: "SAP CX & Emarsys Implementation Prep",
+      source_date: "2026-12-21",
+      verified_date: "2026-12-21",
+      status: "current",
+      tags: ["emarsys", "automation", "abandoned-cart", "edge-cases", "interview"],
+      summary: "End-to-end 10-step abandoned-cart automation flow and the most common production edge cases.",
+      sections: [
+        {
+          heading: "10-Step Flow",
+          code: "1. Collect cart & product data from commerce\n2. Send cart event to Emarsys\n3. Identify customer via contact identifier\n4. Trigger automation program (Automation Center / Interactions)\n5. Apply wait period\n6. Check whether customer already purchased\n7. Exclude opted-out / ineligible contacts\n8. Send personalized reminder\n9. Track engagement & conversion\n10. Monitor failures & validate behavior"
+        },
+        {
+          heading: "Key Edge Cases",
+          body: "Duplicate contacts (dedupe via consistent external_id), email changes, duplicate events (idempotency), purchase during wait period (exit condition), missing product data (fallback content), invalid emails (bounce suppression), unsubscribes (consent check), delayed events, API 429 rate limits, and failed imports."
+        }
+      ]
+    },
+    {
+      id: "sap-cdp-overview",
+      category: "SAP CX & Emarsys",
+      product: "SAP CDP",
+      title: "SAP CDP: Data Modeling & Identity Resolution",
+      content_type: "reference",
+      version_scope: "SAP Customer Data Platform",
+      source_type: "official",
+      source_title: "SAP Learning — Customer Data Platform",
+      source_date: "2026-12-21",
+      verified_date: "2026-12-21",
+      status: "current",
+      tags: ["cdp", "profile", "activity", "identity-resolution", "audience", "interview"],
+      summary: "Complete CDP flow: Source systems -> Ingestion -> Schema -> Identity resolution -> Unified profiles -> Indicators & segments -> Audiences -> Activation.",
+      sections: [
+        {
+          heading: "Core Concepts",
+          code: "Profile      — Customer attributes & identity data\nActivity     — Behavioral / transactional event\nSchema       — Fields and data types\nMatching rule — Criteria linking records to the same customer\nMerge rule   — Logic for combining conflicting values\nIndicator    — Calculated customer metric\nSegment      — Group matching defined criteria\nAudience     — Selected population for outbound activation"
+        },
+        {
+          heading: "Omnichannel Design Questions",
+          body: "What is the primary identifier? How do you handle guest checkouts with a different email? How do you match online vs. offline customers, resolve conflicting profile values, and propagate consent changes?"
+        }
+      ]
+    },
+    {
+      id: "sap-cdc-ciam",
+      category: "SAP CX & Emarsys",
+      product: "SAP CDC",
+      title: "SAP CDC / CIAM: Identity, Authentication & Consent",
+      content_type: "reference",
+      version_scope: "SAP Customer Data Cloud (Gigya)",
+      source_type: "official",
+      source_title: "SAP Learning — Customer Data Cloud",
+      source_date: "2026-12-21",
+      verified_date: "2026-12-21",
+      status: "current",
+      tags: ["cdc", "ciam", "gigya", "sso", "consent", "websdk", "interview"],
+      summary: "Customer identity, registration/login, account schema, screensets, Web SDK, REST APIs, SSO, consent, and B2B CIAM.",
+      sections: [
+        {
+          heading: "CDC vs. CDP (Classic Interview Question)",
+          body: "CDC establishes and maintains authenticated/registered customer identity, account attributes, consent, and access rights. CDP aggregates data across systems, resolves identities with matching/merge rules, and builds a unified profile for analytics and activation."
+        },
+        {
+          heading: "Core Implementation Areas",
+          body: "Site console & API keys, account schema, lite vs. full registration, screensets, Web SDK events, REST APIs, OAuth/tokens, SSO & federation, auditable consent, and B2B organizations/roles."
+        }
+      ]
+    },
+    {
+      id: "sap-transport-lifecycle",
+      category: "Integration Suite",
+      product: "SAP CX / CPI",
+      title: "Transport, Deployment & Production Support (DEV -> PROD)",
+      content_type: "reference",
+      version_scope: "Project Lifecycle",
+      source_type: "verified",
+      source_title: "SAP CX & Emarsys Implementation Prep",
+      source_date: "2026-12-21",
+      verified_date: "2026-12-21",
+      status: "current",
+      tags: ["transport", "deployment", "dev", "qa", "uat", "prod", "hypercare"],
+      summary: "How real enterprise teams move artifacts safely from DEV -> QA -> UAT -> PROD -> Hypercare.",
+      sections: [
+        {
+          heading: "Lifecycle Phases",
+          code: "DEV       — Configure tenant, build iFlows, schemas & campaigns\nQA        — Deploy artifacts, test integrations & journeys\nUAT       — Business users validate functional requirements\nPROD      — Deploy approved artifacts, prod credentials, go-live\nHypercare — Monitor failures, fix issues & validate outcomes"
+        },
+        {
+          heading: "Key Distinction",
+          body: "Do not assume Emarsys tenant configuration is transported the same way as a CPI iFlow. Always separate environment-specific config (URLs, credentials) from deployable artifacts, and document rollback steps and smoke tests."
+        }
+      ]
+    },
+    {
+      id: "sap-7day-prep-links",
+      category: "SAP CX & Emarsys",
+      product: "SAP Learning",
+      title: "7-Day Prep Plan, Interview Q&A & Official Video Links",
+      content_type: "reference",
+      version_scope: "Career & Certification",
+      source_type: "official",
+      source_title: "SAP Learning & Certification",
+      source_date: "2026-12-21",
+      verified_date: "2026-12-21",
+      status: "current",
+      tags: ["learning", "videos", "certification", "interview", "7-day"],
+      summary: "Structured 7-day study plan, all 30 technical interview questions, official SAP Learning links, and honest positioning.",
+      sections: [
+        {
+          heading: "7-Day Plan",
+          code: "Day 1 — Emarsys fundamentals (contacts, segments, campaigns)\nDay 2 — Emarsys automation (abandoned cart & welcome journeys)\nDay 3 — SAP CDP (data model & identity resolution)\nDay 4 — SAP CDC (identity, registration, schema & consent)\nDay 5 — SAP CPI (iFlow, mapping, Groovy & error handling)\nDay 6 — End-to-end architecture & edge cases\nDay 7 — Mock interview & deployment/hypercare lifecycle"
+        },
+        {
+          heading: "Official SAP Video & Product References",
+          code: "SAP Learning (courses & videos): https://learning.sap.com/\nSAP Training & Certification:    https://training.sap.com/\nSAP Integration Suite:           https://www.sap.com/products/technology-platform/integration-suite.html\nSAP Customer Data Platform:      https://www.sap.com/products/customer-data-platform.html\nSAP Customer Data Cloud:         https://www.sap.com/products/customer-data-cloud.html\nSAP Emarsys Customer Engagement: https://www.sap.com/products/crm/emarsys-customer-engagement.html"
+        },
+        {
+          heading: "All 30 Technical Interview Questions",
+          code: "Emarsys:\n 1. How do you implement an abandoned-cart journey?\n 2. How do you synchronize contacts from an external CRM?\n 3. How do you prevent duplicate contacts?\n 4. What is the difference between Automation Center and Interactions?\n 5. How do you troubleshoot a campaign that is not sending?\n 6. How do you handle unsubscribed contacts and deliverability?\n\nCDP:\n 7. What is identity resolution?\n 8. Difference between a unified profile and a contextual profile?\n 9. How do you design a customer schema?\n10. How do matching and merge rules work?\n11. How do you activate a CDP audience in Emarsys?\n\nCDC:\n12. What is SAP CDC used for?\n13. How do registration and authentication flows work?\n14. How do you configure customer consent?\n15. How do you integrate CDC with an external application?\n\nCPI:\n16. How do you design an iFlow?\n17. How do you handle API authentication?\n18. How do you implement error handling and retries?\n19. How do you monitor and replay failed messages?\n20. How do you deploy an integration from DEV to QA to PROD?\n\nProject & Production Support:\n21. How do you validate source data before loading it?\n22. How do you handle a customer record that exists in multiple systems?\n23. How do you troubleshoot a campaign receiving no eligible contacts?\n24. How do you test an integration without sending real campaigns?\n25. What checks do you perform before production go-live?\n26. How do you handle a failed deployment or rollback?\n27. How do you monitor integration and campaign performance after go-live?\n28. How do you handle consent discrepancies across platforms?\n29. How do you document field mappings and interface contracts?\n30. How do you distinguish a data issue, configuration issue and integration issue?"
+        }
+      ]
+    },
+    {
+      id: "sap-retail-e2e-exercise",
+      category: "Architecture Patterns",
+      product: "SAP CX Portfolio",
+      title: "End-to-End Retail Architecture Exercise (All 4 Products)",
+      content_type: "reference",
+      version_scope: "CDC + CPI + CDP + Emarsys",
+      source_type: "verified",
+      source_title: "SAP CX & Emarsys Implementation Prep",
+      source_date: "2026-12-21",
+      verified_date: "2026-12-21",
+      status: "current",
+      tags: ["architecture", "cdc", "cdp", "cpi", "emarsys", "exercise"],
+      summary: "Complete retail customer lifecycle blueprint connecting Web/Mobile/Commerce/CRM through CDC, CPI, CDP, and Emarsys.",
+      sections: [
+        {
+          heading: "Example Architecture",
+          code: "Web / Mobile / Commerce / CRM\n            |\n            v\n   SAP CDC / CIAM\n   Registration, login, identity & consent\n            |\n            v\n SAP Integration Suite / CPI\n Validation, transformation, routing, retries & monitoring\n            |\n       +----+----+\n       |         |\n       v         v\n   SAP CDP    SAP Emarsys\n   Ingestion  Contacts / events\n   Identity   Segments / campaigns\n   Audiences  Automation / personalization\n       |         ^\n       +---------+\n     Audience activation"
+        },
+        {
+          heading: "What to Design & Document",
+          body: "Customer identity & identifier strategy, profile & event schemas, source-to-target field mapping, consent & suppression logic, data ingestion, duplicate handling & idempotency, segment & audience logic, campaign/automation flow, API authentication, error handling & retries, monitoring & reconciliation, DEV/QA/UAT/PROD deployment plan, and test cases with acceptance criteria."
+        }
+      ]
     }
   ],
 
@@ -782,5 +936,38 @@ WHERE c.external_id IS NULL;`,
     { id: "chk-6", text: "Idempotency / duplicate-processing handling verified", done: false },
     { id: "chk-7", text: "Error handling, dead-letter queue, and alerting configured", done: false },
     { id: "chk-8", text: "No customer credentials or PII stored in logs/examples", done: false }
+  ],
+
+  interviewQuestions: [
+    { id: "iq-1", cat: "Emarsys", q: "How do you implement an abandoned-cart journey?", a: "Capture cart & product events from commerce, send to Emarsys, identify contact via stable external_id, trigger an automation, wait, check if purchased (exit condition), exclude opted-out contacts, send personalized reminder, and monitor failures." },
+    { id: "iq-2", cat: "Emarsys", q: "How do you synchronize contacts from an external CRM?", a: "Use delta sync (watermark timestamp in UTC) via REST API or SFTP/CSV import, keyed on a stable external_id, with field validation, consent mapping, and idempotent upserts." },
+    { id: "iq-3", cat: "Emarsys", q: "How do you prevent duplicate contacts?", a: "Standardize on one primary identifier (e.g., external_id instead of mutable email), normalize casing/whitespace before sending, and enforce upsert semantics rather than blind inserts." },
+    { id: "iq-4", cat: "Emarsys", q: "What is the difference between Automation Center and Interactions?", a: "Automation Center is ideal for scheduled/batch and recurring journeys; Interactions is event-driven for near-real-time reactions to external/transactional triggers." },
+    { id: "iq-5", cat: "Emarsys", q: "How do you troubleshoot a campaign that is not sending?", a: "Check contact eligibility & segment size, opt-in/consent status, suppression/bounce lists, entry/exit criteria, trigger payload logs, and sender domain authentication." },
+    { id: "iq-6", cat: "Emarsys", q: "How do you handle unsubscribed contacts and deliverability?", a: "Enforce opt-in/consent before every send, respect hard bounces & suppressions, authenticate sending domains (SPF/DKIM/DMARC), and keep unsubscribe sync bidirectional." },
+    { id: "iq-7", cat: "CDP", q: "What is identity resolution?", a: "Linking fragmented customer records from multiple source systems (web, mobile, store, CRM) into a single unified profile using configured matching and merge rules." },
+    { id: "iq-8", cat: "CDP", q: "What is the difference between a unified profile and a contextual profile?", a: "A contextual profile reflects data scoped to a single source/business unit; a unified profile merges multiple contextual profiles into one consolidated customer view." },
+    { id: "iq-9", cat: "CDP", q: "How do you design a customer schema?", a: "Separate stable attributes (Profile: ID, email, language, country) from behavioral/transactional events (Activity: order ID, timestamp, SKU, total) and consent records (channel, purpose, status, source)." },
+    { id: "iq-10", cat: "CDP", q: "How do matching and merge rules work?", a: "Matching rules define which identifiers link records (e.g., deterministic CRM ID or email). Merge rules define which value wins on conflict (e.g., most recent timestamp or trusted system priority)." },
+    { id: "iq-11", cat: "CDP", q: "How do you activate a CDP audience in Emarsys?", a: "Define indicators and a segment in CDP, build an audience, configure Emarsys as an outbound application, map identifier & consent fields, and trigger sync/activation." },
+    { id: "iq-12", cat: "CDC", q: "What is SAP CDC used for?", a: "Customer Identity and Access Management (CIAM): registration, login, logout, account schema, screensets, SSO, profile management, and auditable consent." },
+    { id: "iq-13", cat: "CDC", q: "How do registration and authentication flows work?", a: "Via Screensets / Web SDK on the frontend or REST APIs on the backend. Users register (lite or full), verify identity, receive session/JWT tokens, and link accounts if needed." },
+    { id: "iq-14", cat: "CDC", q: "How do you configure customer consent?", a: "Define consent statements/purposes in the schema, capture explicit opt-in/out with timestamp and source, keep an audit trail, and propagate changes downstream to CDP/Emarsys." },
+    { id: "iq-15", cat: "CDC", q: "How do you integrate CDC with an external application?", a: "Use the Web SDK for client-side events, REST APIs for server-side profile operations, OAuth/OIDC/SSO for federation, and webhooks/CPI to sync profile & consent updates." },
+    { id: "iq-16", cat: "CPI", q: "How do you design an iFlow?", a: "Pick sender/receiver adapters, externalize environment parameters, validate payload early, use standard steps (Content Modifier, Router, Message Mapping) before Groovy, and wrap errors in an Exception Subprocess." },
+    { id: "iq-17", cat: "CPI", q: "How do you handle API authentication?", a: "Store credentials/secrets in SAP Security Material (never hardcoded), use OAuth 2.0 client credentials or certificate auth, and reference aliases via externalized parameters." },
+    { id: "iq-18", cat: "CPI", q: "How do you implement error handling and retries?", a: "Use an Exception Subprocess to log correlation ID + sanitized error summary, honor Retry-After on HTTP 429, apply exponential backoff for transient 5xx, and route poison messages to a JMS dead-letter queue." },
+    { id: "iq-19", cat: "CPI", q: "How do you monitor and replay failed messages?", a: "Monitor Message Processing Logs (MPL) by status and correlation ID. For async failures, persist payloads in JMS/Data Store so they can be replayed safely once the target recovers." },
+    { id: "iq-20", cat: "CPI", q: "How do you deploy an integration from DEV to QA to PROD?", a: "Externalize host URLs, timeouts, and credential aliases; version/document the package; transport deployable artifacts through DEV -> QA -> UAT -> PROD; and run smoke tests post-deploy." },
+    { id: "iq-21", cat: "Support", q: "How do you validate source data before loading it?", a: "Check required fields, data types, encoding (UTF-8), date/time format (UTC ISO-8601), identifier presence, and Content-Type before mapping or sending downstream." },
+    { id: "iq-22", cat: "Support", q: "How do you handle a customer record that exists in multiple systems?", a: "Establish a system of record per attribute, use a consistent external_id/cross-reference mapping, and apply explicit merge rules for conflicting fields." },
+    { id: "iq-23", cat: "Support", q: "How do you troubleshoot a campaign receiving no eligible contacts?", a: "Check segment criteria, consent/opt-in flags, data import timing/errors, identifier mismatches, and suppression lists." },
+    { id: "iq-24", cat: "Support", q: "How do you test an integration without sending real campaigns?", a: "Use non-production tenants/sandboxes, test contact lists/allowlists, mocked receivers, and dry-run/staging flags before go-live." },
+    { id: "iq-25", cat: "Support", q: "What checks do you perform before production go-live?", a: "Verify prod endpoints & credentials, externalized parameters, retry/DLQ alerts, consent handling, smoke tests, monitoring dashboards, and a documented rollback plan." },
+    { id: "iq-26", cat: "Support", q: "How do you handle a failed deployment or rollback?", a: "Stop affected traffic/triggers, revert to the last known-good artifact version, check for partial writes using correlation IDs, reconcile data, and document root cause." },
+    { id: "iq-27", cat: "Support", q: "How do you monitor integration and campaign performance after go-live?", a: "Track MPL error rates, latency, HTTP 429/5xx counts, queue depth, import reconciliation counts, bounce rates, and campaign delivery/conversion KPIs." },
+    { id: "iq-28", cat: "Support", q: "How do you handle consent discrepancies across platforms?", a: "Treat the latest explicit opt-out as authoritative (fail-safe for compliance), reconcile timestamps across CDC/CDP/Emarsys, and fix the failing sync path." },
+    { id: "iq-29", cat: "Support", q: "How do you document field mappings and interface contracts?", a: "Maintain a mapping table with source/target field, type, required/optional, transformation rule, default/null policy, plus sample sanitized request/response payloads." },
+    { id: "iq-30", cat: "Support", q: "How do you distinguish a data issue, configuration issue and integration issue?", a: "Data issue: invalid/missing/duplicate source values. Config issue: wrong scope, credential alias, segment filter, or endpoint URL. Integration issue: timeout, mapping bug, HTTP 5xx/429, or broken iFlow logic." }
   ]
 };

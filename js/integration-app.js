@@ -7,6 +7,7 @@
     recent: [],
     notes: [],
     checklist: DATA.defaultChecklist.map((c) => ({ ...c })),
+    masteredIq: [],
     activeRefId: DATA.references[0].id,
     activeRecipeId: DATA.recipes[0].id
   };
@@ -771,6 +772,59 @@
     renderChecklist();
   });
 
+  // ---- INTERVIEW DRILL ----
+  let activeIqCat = "All";
+
+  function renderInterviewDrill() {
+    const mastered = new Set(state.masteredIq || []);
+    const all = DATA.interviewQuestions || [];
+    document.getElementById("iq-score").textContent = `Mastered: ${mastered.size} / ${all.length}`;
+
+    const filtered = activeIqCat === "All" ? all : all.filter((q) => q.cat === activeIqCat);
+    const listEl = document.getElementById("iq-list");
+    listEl.innerHTML = filtered
+      .map((item) => {
+        const isDone = mastered.has(item.id);
+        return `
+          <div class="quiz-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
+              <span class="category-pill">${esc(item.cat)}</span>
+              <button class="btn btn-small ${isDone ? "btn-primary" : "btn-ghost"}" data-iq-done="${esc(item.id)}">
+                ${isDone ? "✓ Mastered" : "Mark Mastered"}
+              </button>
+            </div>
+            <div class="quiz-q">${esc(item.q)}</div>
+            <details style="margin-top:6px;">
+              <summary class="muted" style="cursor:pointer;font-size:12.5px;">Show model answer</summary>
+              <p style="margin-top:8px;font-size:13px;color:#d6e2ff;line-height:1.55;">${esc(item.a)}</p>
+            </details>
+          </div>`;
+      })
+      .join("");
+
+    listEl.querySelectorAll("[data-iq-done]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const id = btn.dataset.iqDone;
+        state.masteredIq = state.masteredIq || [];
+        if (state.masteredIq.includes(id)) state.masteredIq = state.masteredIq.filter((x) => x !== id);
+        else state.masteredIq.push(id);
+        saveState();
+        renderInterviewDrill();
+      });
+    });
+  }
+
+  document.querySelectorAll("[data-iq-cat]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      activeIqCat = btn.dataset.iqCat;
+      document.querySelectorAll("[data-iq-cat]").forEach((b) => {
+        b.classList.toggle("btn-primary", b === btn);
+        b.classList.toggle("btn-ghost", b !== btn);
+      });
+      renderInterviewDrill();
+    });
+  });
+
   // ---- INIT ----
   renderHomeLists();
   renderRefList();
@@ -780,4 +834,5 @@
   renderTroubleshooting();
   renderNotes();
   renderChecklist();
+  renderInterviewDrill();
 })();
